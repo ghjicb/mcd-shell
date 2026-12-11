@@ -1,5 +1,7 @@
 # MCD Shell — Minecraft Dungeons 安卓启动器修改版
 
+**中文** · [English](README.en.md)
+
 这个仓库**只包含启动器外壳的源码修改**（Java / smali / 打包脚本），
 不包含、也不分发《Minecraft Dungeons》的任何游戏内容。
 
@@ -24,7 +26,6 @@
 | 自定义 Vulkan 驱动 | 设置里可选「系统驱动 / 内置驱动 / 用户导入」，导入走系统文件选择器，支持 .so 与 .zip |
 | 跟随系统语言 | 面板文案按系统语言切换中文 / 繁中 / 英文，取代原来写死的中文 |
 
-更细的逐条改动见 [docs/CHANGES.md](docs/CHANGES.md)。
 
 ## 目录结构
 
@@ -33,7 +34,7 @@ src/smali/    实际汇编进 APK 的 smali 源码（60 个文件）
 src/java/     同一份代码的反编译等价 Java（仅供阅读，不参与构建）
 assets/       env.txt、mods/*.tsv（补丁定义）、pad_layout.txt、overlay、内置 Turnip 驱动
 tools/        make.sh（一键构建）、pack.py（重打包 + v2 签名）、apksign.py
-docs/         CHANGES.md（改动清单）、BUILD.md（构建说明）、SO_PATCHES.md（so 补丁）
+docs/         BUILD.md（构建说明）、SO_PATCHES.md（so 补丁记录）
 legacy/       d1shell：自研 Java 版启动器（历史分支，非当前发布包，见其 README）
 ```
 
@@ -42,7 +43,7 @@ legacy/       d1shell：自研 Java 版启动器（历史分支，非当前发�
 | 内容 | 是否入库 | 说明 |
 |---|---|---|
 | 壳子 smali / Java 源码 | 是 | 我们改的部分 |
-| `lib/*.so` 运行时 | **否** | 来自上游（GPL-3.0）与共创者，版权不在本项目，见「so 从哪来」 |
+| `lib/*.so` 运行时 | **否** | **由使用者自备**（随底包提供），本仓库不含任何运行时 so |
 | `assets/mods/*.tsv` | 是 | 补丁**定义**（地址、寄存器、指令对），不含游戏代码 |
 | `assets/env.txt`、`pad_layout.txt`、overlay | 是 | 壳的配置与资源。**`env.txt` 必须随包保留**：缺了它游戏会出现大量问题（环境变量、渲染模式、字体/音频路径都靠它） |
 | `assets/drivers/Turnip_Gen8_V39/` | 是 | **开源驱动**（Turnip / Mesa，MIT），实际为 v26.3.0-20261004-A8xx，目录名是历史遗留 |
@@ -62,34 +63,6 @@ legacy/       d1shell：自研 Java 版启动器（历史分支，非当前发�
   （`tools/make.sh` 会检查这两项，缺一就报错退出）
 - 底包由游戏本体与上游运行时组成，请通过你自己的合法途径获得
 - 底包不入库：`base/` 与 `keys/` 都已写进 `.gitignore`
-
-## so 从哪来、怎么改
-
-**本仓库不再包含任何运行时 so。** 构建时它们从底包（`base/base.apk`）原样继承。
-
-原因：运行时 `libdmplay.so` 是 [zFitness/nx2arm](https://github.com/zFitness/nx2arm) 的编译产物，
-该上游采用 **GPL-3.0**。按 GPL 分发二进制必须同时提供对应源码，我们不掌握完整源码，
-因此不在这里分发——需要时请到上游获取源码自行编译，或用构建器产出的底包。
-
-| so | 来源 | 说明 |
-|---|---|---|
-| `libdmplay.so` | [zFitness/nx2arm](https://github.com/zFitness/nx2arm)（GPL-3.0） | 源码在上游；本仓库不提供二进制 |
-| `libadrenotools.so` 等 | adrenotools / 共创者 | 随底包提供 |
-| `assets/drivers/Turnip_Gen8_V39/` | Turnip / Mesa（MIT） | 开源驱动，保留在 `assets/` 下 |
-
-| so | 来源 | 怎么改 |
-|---|---|---|
-| `libdmplay.so` | [zFitness/nx2arm](https://github.com/zFitness/nx2arm)（上游，安卓端 Switch 兼容运行时） | 去上游改 C 源码后编译替换；或对本仓库的 so 做二进制补丁 |
-| `libadrenotools.so` | adrenotools（上游开源） | 同上 |
-| `libhook_impl.so` `libmain_hook.so` `libgsl_alloc_hook.so` `libfile_redirect_hook.so` | 共创者 / 上游 | 二进制补丁 |
-| `libmcdzstd.so` | 项目内构建 | 二进制补丁 |
-
-> 注：以下补丁记录针对底包里的 `libdmplay.so`，本仓库不再附带该二进制，只记录改法。（Mali GPU 方向的 fd 选择与缓存维护），
-> 逐条记录与复现脚本见 [docs/SO_PATCHES.md](docs/SO_PATCHES.md) 与 `tools/patch_dmplay.py`。
->
-> 除上述可复现的 4 处之外，早期的 host 层（音频链路、输入、场景识别等）还改动过不少地方，
-> 那些改动当时没有纳入版本管理，**具体清单已不可考**；`libdmplay.so` 就是这些改动的产物。
-> 因此 so 只提供二进制，不声称与上游等价。
 
 ## 想改哪里，看这张表
 
@@ -165,4 +138,5 @@ MCD_BASE=base/base.apk MCD_KEY=keys/key.json \
 ## 致谢
 
 - zFitness/nx2arm —— 安卓端运行时的上游项目
+- 共创者：Bilibili [Minecraft江山](https://b23.tv/IDjQS4f)
 - Turnip / Mesa —— 内置 Vulkan 驱动
