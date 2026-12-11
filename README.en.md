@@ -2,6 +2,13 @@
 
 **English** · [中文](README.md)
 
+> **Read these three first (saves us both time)**
+>
+> 1. **No game, no installable APK here** — this repo is shell source and patch definitions only.
+> 2. **Base package and runtime .so are yours to provide** (obtain game files through your own legal means).
+> 3. **To add a feature or fix something**: edit `src/smali/`, run `tools/make.sh` — see "Build" below.
+
+
 This repository contains **only the launcher shell changes** for the Android port of
 Minecraft Dungeons (Java / smali / build scripts). It does **not** include or
 distribute any game content.
