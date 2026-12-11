@@ -1,0 +1,7 @@
+# BUILD_ID	13f573e3017996e41e3018a128ea6944
+0x6ab430	24	f81c0ff7	SetInputCapturedByUI entry: x0 = ADungeonsPlayerController, which writes captured(+0xa4c)
+0x6ab700	25	12000021	SetInputBlockedByUI entry: x0 = ADungeonsPlayerController, which writes blocked(+0xa4e)
+0x5d71c0	26	f81e0ff3	CinematicManager::IsPlaying entry: x0 = the manager, +0x550 = playing
+0xa9d4f0	27	f81e0ff3	EnterInventoryUI entry: x0 = ADungeonsPlayerInventory (diagnostics only, never a decision)
+0x1852a9c	29	a9037bfd	UE4 check()/verify() failure handler entry: x1/x2 = the condition text, x0 = the object
+0x18b8ae0	30	d10643ff	PackageGroup::Process entry: x0 = the group container (packages at +0x538/+0x4f0, 0x18 each)

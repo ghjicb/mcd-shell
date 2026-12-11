@@ -1,0 +1,31 @@
+# 游戏与运行时文件：一律不入库
+*.apk
+*.apks
+*.xapk
+*.zip
+*.zst
+*.bin
+*.so
+!lib/arm64-v8a/*.so
+!assets/drivers/**/*.so
+*.obb
+*.dex
+*.jar
+
+# 密钥与签名
+*.keystore
+*.jks
+key*.json
+*.pem
+*.pw
+token*
+
+# 构建产物
+/tmp/
+/out/
+build/
+*.log
+
+# 底包与密钥：不入库
+base/
+keys/
